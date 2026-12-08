@@ -1,0 +1,61 @@
+---
+import BlogPostLayout from '../layouts/BlogPostLayout.astro';
+import { washWaterChangeBlogCopy } from '../i18n/wash-water-change-blog';
+import { localizePath, type Locale } from '../i18n/utils';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = washWaterChangeBlogCopy[locale];
+const lp = (path: string) => localizePath(path, locale);
+const links = [
+  '/blog/commercial-dishwasher-maintenance-schedule/',
+  '/blog/bakery-trays-still-dirty-after-washing/',
+  '/guides/water-consumption-comparison/',
+  '/guides/dishwasher-detergent-for-bakery/',
+  '/blog/bakery-tray-washer-sample-wash-test/',
+];
+---
+<BlogPostLayout
+  locale={locale}
+  canonicalPath="/blog/how-often-change-bakery-tray-washer-water/"
+  slug="how-often-change-bakery-tray-washer-water"
+  title={copy.title}
+  description={copy.description}
+  pubDate="2026-12-09"
+  tldr={copy.tldr}
+  faqs={copy.faqs.map(([q, a]) => ({ q, a }))}
+>
+  <h2>{copy.answerTitle}</h2>
+  {copy.answer.map((paragraph) => <p>{paragraph}</p>)}
+
+  <h2>{copy.differenceTitle}</h2>
+  <p>{copy.differenceIntro}</p>
+  <div class="overflow-x-auto my-6">
+    <table class="w-full text-sm border border-bakery-navy/10">
+      <thead class="bg-bakery-cream"><tr>{copy.differenceHeaders.map((header) => <th class="text-start p-3">{header}</th>)}</tr></thead>
+      <tbody>{copy.differenceRows.map((row) => <tr class="border-t border-bakery-navy/10">{row.map((cell, index) => <td class:list={["p-3 align-top", index === 0 && "font-semibold"]}>{cell}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+
+  <h2>{copy.triggersTitle}</h2>
+  <p>{copy.triggersIntro}</p>
+  <ul>{copy.triggers.map((item) => <li>{item}</li>)}</ul>
+
+  <h2>{copy.methodTitle}</h2>
+  <p>{copy.methodIntro}</p>
+  <ol>{copy.methodSteps.map((item) => <li>{item}</li>)}</ol>
+
+  <h2>{copy.recordTitle}</h2>
+  <p>{copy.recordIntro}</p>
+  <ul>{copy.recordItems.map((item) => <li>{item}</li>)}</ul>
+
+  <h2>{copy.mistakesTitle}</h2>
+  <ul>{copy.mistakes.map((item) => <li>{item}</li>)}</ul>
+
+  <h2>{copy.decisionTitle}</h2>
+  <p>{copy.decision}</p>
+
+  <h2>{copy.linksTitle}</h2>
+  <p>{copy.linksIntro}</p>
+  <ul>{links.map((href, index) => <li><a class="underline" href={lp(href)}>{copy.links[index]}</a></li>)}</ul>
+</BlogPostLayout>
