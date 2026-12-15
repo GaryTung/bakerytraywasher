@@ -1,0 +1,64 @@
+---
+import BlogPostLayout from '../layouts/BlogPostLayout.astro';
+import { rinseAidBlogCopy } from '../i18n/rinse-aid-blog';
+import { localizePath, type Locale } from '../i18n/utils';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = rinseAidBlogCopy[locale];
+const lp = (path: string) => localizePath(path, locale);
+const links = [
+  '/guides/dishwasher-detergent-for-bakery/',
+  '/blog/dry-bakery-trays-after-machine-washing/',
+  '/blog/aluminum-baking-trays-commercial-dishwasher/',
+  '/blog/bakery-tray-washer-water-softener/',
+  '/blog/bakery-tray-washer-sample-wash-test/',
+];
+---
+<BlogPostLayout
+  locale={locale}
+  canonicalPath="/blog/bakery-tray-washer-rinse-aid/"
+  slug="bakery-tray-washer-rinse-aid"
+  title={copy.title}
+  description={copy.description}
+  pubDate="2026-12-16"
+  tldr={copy.tldr}
+  faqs={copy.faqs.map(([q, a]) => ({ q, a }))}
+>
+  <h2>{copy.answerTitle}</h2>
+  {copy.answer.map((paragraph) => <p>{paragraph}</p>)}
+
+  <h2>{copy.jobTitle}</h2>
+  <p>{copy.jobIntro}</p>
+  <ul>{copy.jobs.map((item) => <li>{item}</li>)}</ul>
+
+  <h2>{copy.tableTitle}</h2>
+  <p>{copy.tableIntro}</p>
+  <div class="overflow-x-auto my-6">
+    <table class="w-full text-sm border border-bakery-navy/10">
+      <thead class="bg-bakery-cream"><tr>{copy.tableHeaders.map((header) => <th class="text-start p-3">{header}</th>)}</tr></thead>
+      <tbody>{copy.tableRows.map((row) => <tr class="border-t border-bakery-navy/10">{row.map((cell, index) => <td class:list={["p-3 align-top", index === 0 && "font-semibold"]}>{cell}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+
+  <h2>{copy.trialTitle}</h2>
+  <p>{copy.trialIntro}</p>
+  <ol>{copy.trialSteps.map((item) => <li>{item}</li>)}</ol>
+
+  <h2>{copy.signalsTitle}</h2>
+  <ul>{copy.signals.map((item) => <li>{item}</li>)}</ul>
+
+  <h2>{copy.materialTitle}</h2>
+  <p>{copy.materialIntro}</p>
+  <ul>{copy.materials.map((item) => <li>{item}</li>)}</ul>
+
+  <h2>{copy.mistakesTitle}</h2>
+  <ul>{copy.mistakes.map((item) => <li>{item}</li>)}</ul>
+
+  <h2>{copy.instructionTitle}</h2>
+  <p>{copy.instruction}</p>
+
+  <h2>{copy.linksTitle}</h2>
+  <p>{copy.linksIntro}</p>
+  <ul>{links.map((href, index) => <li><a class="underline" href={lp(href)}>{copy.links[index]}</a></li>)}</ul>
+</BlogPostLayout>
